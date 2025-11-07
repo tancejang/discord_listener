@@ -3,6 +3,7 @@ import { MessageCreate } from "../model/ws.js";
 import { Config } from "../model/config.js";
 import { GeminiAi } from "src/gemini/gemini.js";
 import { NatsClient } from "src/nats/client.js";
+import { Signal } from "src/model/signal.js";
 
 const SUBJECT = "signal.binance";
 
@@ -14,11 +15,14 @@ export class MessageListener {
             if (this.config.guild_id !== message.d.guild_id || !this.config.channel_ids.includes(message.d.channel_id)) {
                 return;
             }
-            
-            // console.log(`Message : ${message.d.content}`, message.d.author.username);
+
             const response = await this.gemini.sendMessage(message.d.content);
 
-            this.natsClient.publish(SUBJECT, response);
+            const data: Signal = JSON.parse(response);
+
+            if (data.type.toLowerCase() === "signal") {
+                this.natsClient.publish(SUBJECT, response);
+            }
         });
     };
 }
