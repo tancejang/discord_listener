@@ -36,10 +36,8 @@ class WebsocketManager {
         this.ws.on('close', () => {
             console.error('Websocket closed');
 
-            // Reconnect after 5 seconds
-            setTimeout(() => {
-                this.connect();
-            }, 5000);
+            // Crash the pods on websocket closed
+            process.exit(1);
         });
 
         this.ws.on('error', error => {
