@@ -10,8 +10,8 @@ import { config as dotenv } from "dotenv";
 
 
 async function main() {
-    dotenv();
-    const config = LoadConfigFromFile();
+    const config_path = process.env.CONFIG_PATH ?? "./config.json";
+    const config = LoadConfigFromFile(config_path);
 
     const eventEmitter = new EventEmitter();
     const wsConn = new WebSocket(config.gateway);
