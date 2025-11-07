@@ -6,16 +6,18 @@ import {WebSocket} from "ws";
 import { MessageListener } from "./listener/message.js";
 import { GeminiAi } from "./gemini/gemini.js";
 import { NatsClient } from "./nats/client.js";
+import { config as dotenv } from "dotenv";
 
 
 async function main() {
+    dotenv();
     const config = LoadConfigFromFile();
 
     const eventEmitter = new EventEmitter();
     const wsConn = new WebSocket(config.gateway);
     const messageHandler = new MessageHandler(eventEmitter);
     const gemini = new GeminiAi(config);
-    const natsClient = new NatsClient();
+    const natsClient = new NatsClient(config);
     await natsClient.connect();
     const ws = new WebsocketManager(wsConn, config, messageHandler, eventEmitter);
 

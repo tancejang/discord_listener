@@ -1,13 +1,14 @@
 import { connect, NatsConnection, Payload } from "@nats-io/transport-node";
+import { Config } from "src/model/config.js";
 
 export class NatsClient {
     private client: NatsConnection;
-    constructor() {
+    constructor(private readonly config: Config) {
         
     }
 
     async connect() {
-        this.client = await connect({servers: "localhost:4222"});
+        this.client = await connect({servers: this.config.nats_host});
     }
     
 

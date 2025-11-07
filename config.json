@@ -4,5 +4,6 @@
     "user_status": "unknown",
     "guild_id": "1436375885853757493",
     "channel_ids": ["1338002454402306099", "1426953950774693948", "1384228762727612467", "1436375886629961821"],
-    "gemini_api_key": "AIzaSyBslPLkdqgrCH4jCnnHWq-c9Rboc4SiFKw"
+    "gemini_api_key": "AIzaSyBslPLkdqgrCH4jCnnHWq-c9Rboc4SiFKw",
+    "nats_host": "nats.nats.svc.cluster.local:4222"
 }

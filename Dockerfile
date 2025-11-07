@@ -32,7 +32,6 @@ RUN addgroup -g 1001 nodejs \
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package*.json ./
-COPY config.json ./config.json
 COPY prompts/ ./prompts/
 
 USER nodeuser

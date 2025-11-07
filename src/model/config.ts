@@ -5,4 +5,5 @@ export interface Config {
     guild_id: string;
     channel_ids: string[];
     gemini_api_key: string;
+    nats_host: string;
 }
