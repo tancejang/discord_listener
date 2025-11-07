@@ -1,0 +1,8 @@
+{
+    "gateway": "wss://gateway.discord.gg/?v=10&encoding=json",
+    "user_token": "MTY2MjYzMTkzMjcyOTc1MzYw.GLOd4Q.CcQg6mq9hjrp_jfl-8K3L2LXy8UcS45LjZ2nkU",
+    "user_status": "unknown",
+    "guild_id": "1436375885853757493",
+    "channel_ids": ["1338002454402306099", "1426953950774693948", "1384228762727612467", "1436375886629961821"],
+    "gemini_api_key": "AIzaSyBslPLkdqgrCH4jCnnHWq-c9Rboc4SiFKw"
+}

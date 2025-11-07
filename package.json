@@ -1,0 +1,24 @@
+{
+  "name": "discord_listener",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsc -p tsconfig.json && node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "module",
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@nats-io/transport-node": "^3.2.0",
+    "@types/ws": "^8.18.1",
+    "discord.js-message-listener": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "tsx": "^4.20.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
