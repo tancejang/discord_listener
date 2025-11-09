@@ -8,7 +8,10 @@ import { ClassificationResult, Signal } from "src/model/signal.js";
 const SUBJECT = "signal.binance";
 
 export class MessageListener {
-    constructor(private readonly eventEmitter: EventEmitter, private readonly config: Config, private readonly gemini: GeminiAi, private readonly natsClient: NatsClient) {}
+    private readonly source: string;
+    constructor(private readonly eventEmitter: EventEmitter, private readonly config: Config, private readonly gemini: GeminiAi, private readonly natsClient: NatsClient) {
+        this.source = process.env.SOURCE ?? 'unknown';
+    }
 
     startListening(): void {
         this.eventEmitter.on('message', async (message: MessageCreate) => {
@@ -23,7 +26,8 @@ export class MessageListener {
             if (data.type.toLowerCase() === "signal") {
                 const finalData: Signal = {
                     ...data,
-                    originalMessage: message.d.content
+                    originalMessage: message.d.content,
+                    source: this.source,
                 };
                 this.natsClient.publish(SUBJECT, JSON.stringify(finalData));
             }

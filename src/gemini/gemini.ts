@@ -8,7 +8,8 @@ export class GeminiAi {
 
     constructor(config: Config) {
         this.ai = new GoogleGenAI({apiKey: config.gemini_api_key});
-        this.systemPrompt = fs.readFileSync("./prompts/system.md", "utf-8");
+        const promptPath = process.env.PROMPT_PATH ?? './prompts/system.md';
+        this.systemPrompt = fs.readFileSync(promptPath, "utf-8");
     }
 
     async sendMessage(prompt: string) {

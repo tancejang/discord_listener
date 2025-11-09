@@ -7,6 +7,7 @@ export class Signal {
   takeprofits: number[] | string[];
   confidence: number | string;
   originalMessage: string;
+  source: string;
 }
 
 export class ClassificationResult {
