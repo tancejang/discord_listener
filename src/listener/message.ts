@@ -3,7 +3,7 @@ import { MessageCreate } from "../model/ws.js";
 import { Config } from "../model/config.js";
 import { GeminiAi } from "src/gemini/gemini.js";
 import { NatsClient } from "src/nats/client.js";
-import { Signal } from "src/model/signal.js";
+import { ClassificationResult, Signal } from "src/model/signal.js";
 
 const SUBJECT = "signal.binance";
 
@@ -18,10 +18,14 @@ export class MessageListener {
 
             const response = await this.gemini.sendMessage(message.d.content);
 
-            const data: Signal = JSON.parse(response);
+            const data: ClassificationResult = JSON.parse(response);
 
             if (data.type.toLowerCase() === "signal") {
-                this.natsClient.publish(SUBJECT, response);
+                const finalData: Signal = {
+                    ...data,
+                    originalMessage: message.d.content
+                };
+                this.natsClient.publish(SUBJECT, JSON.stringify(finalData));
             }
         });
     };
