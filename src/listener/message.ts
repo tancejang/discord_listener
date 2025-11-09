@@ -5,12 +5,12 @@ import { GeminiAi } from "src/gemini/gemini.js";
 import { NatsClient } from "src/nats/client.js";
 import { ClassificationResult, Signal } from "src/model/signal.js";
 
-const SUBJECT = "signal.binance";
-
 export class MessageListener {
     private readonly source: string;
+    private readonly subject: string;
     constructor(private readonly eventEmitter: EventEmitter, private readonly config: Config, private readonly gemini: GeminiAi, private readonly natsClient: NatsClient) {
         this.source = process.env.SOURCE ?? 'unknown';
+        this.subject = process.env.SUBJECT ?? 'signal.default';
     }
 
     startListening(): void {
@@ -29,7 +29,7 @@ export class MessageListener {
                     originalMessage: message.d.content,
                     source: this.source,
                 };
-                this.natsClient.publish(SUBJECT, JSON.stringify(finalData));
+                this.natsClient.publish(this.subject, JSON.stringify(finalData));
             }
         });
     };
