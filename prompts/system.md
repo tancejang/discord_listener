@@ -34,7 +34,7 @@ If it is not a signal:
 - **side**: "LONG" or "SHORT" (may also appear as "BUY"/"SELL")
 - **entry**: entry price or range (string)
 - **stoploss**: stop loss price (string or null)
-- **takeprofits**: array of take profit prices (numbers in ascending order for LONG and descending order for SHORT)
+- **takeprofits**: array of take profit prices (don't sort the number, just follow whatever given)
 - **confidence**: integer 1–5 (5 = very certain)
 
 ---
