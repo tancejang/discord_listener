@@ -34,7 +34,7 @@ If it is not a signal:
 - **side**: "LONG" or "SHORT" (may also appear as "BUY"/"SELL")
 - **entry**: entry price or range (string)
 - **stoploss**: stop loss price (string or null)
-- **takeprofits**: array of take profit prices (numbers in ascending order)
+- **takeprofits**: array of take profit prices (numbers in ascending order for LONG and descending order for SHORT)
 - **confidence**: integer 1–5 (5 = very certain)
 
 ---
@@ -61,11 +61,12 @@ If it is not a signal:
 
 - Recognize numeric data from:
   - “Entry”, “Buy between”, “Entry zone”, “Area”
-  - “Take profits”, “TP”, “TP1”, “TP2”, “Target”
-  - “Stop loss”, “SL”, “Stop below”, “Di bawah”
+  - “Take profits”, “TP”, “TP1”, “TP2”, “Target”,
+  - “Stop loss”, “SL”, “Stop below”, "Stop above", “Di bawah”, "Di atas"
 
 - Non-English phrases:
-  - “Di bawah” = “below” (for stop loss)
+  - “Di bawah” = “below” (for stop loss in LONG)
+  - “Di atas" = “above" (for stop loss in SHORT)
   - “Area” = approximate entry zone
 
 - Use English decimal format (dot `.` not comma `,`).
