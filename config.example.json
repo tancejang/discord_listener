@@ -1,0 +1,11 @@
+{
+  "gateway": "wss://gateway.discord.gg/?v=10&encoding=json",
+  "user_token": "replace-with-discord-token",
+  "user_status": "online",
+  "guild_id": "replace-with-guild-id",
+  "channel_ids": [
+    "replace-with-channel-id"
+  ],
+  "gemini_api_key": "replace-with-gemini-api-key",
+  "nats_host": "nats://localhost:4222"
+}
